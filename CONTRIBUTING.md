@@ -42,9 +42,11 @@ npm run validate
 node scripts/validate.mjs --live --files publishers/<your-id>.json
 ```
 
+Note: For first-time GitHub contributors, the PR workflow runs once a maintainer approves the GitHub Actions run.
+
 ## 5. What Happens After Merge
 
 1. Maintainers review official domain ownership, Celo relevance, and safety rules.
-2. Once merged, our sync pipeline fetches your docs directly from your official domain, chunks sections with SHA-256 revision hashes, and publishes them to **Celo Build MCP** (`https://celobuild.aigora.org/mcp`).
+2. After merge, maintainers sync your manifest into Celo Build in the next corpus update (typically within 24-48 hours), fetching your docs directly from your official domain, chunking sections with SHA-256 revision hashes, and publishing them to **Celo Build MCP** (`https://celobuild.aigora.org/mcp`).
 3. Your publisher appears live on https://celobuild.aigora.org/stats with synced page/section counts and served hit telemetry.
 4. If you checked the optional **Aigora** catalog box in the PR template, we also coordinate listing your protocol or x402/MCP service on https://aigora.org.

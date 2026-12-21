@@ -3,7 +3,7 @@
 Open, PR-driven registry of official Celo ecosystem documentation sources and builder trap rules powering **[Celo Build MCP](https://celobuild.aigora.org)** (built by [Aigora](https://aigora.org) / [TrionLabs](https://trionlabs.dev)).
 
 - **Connect Celo Build MCP (free, zero login):** `claude mcp add -t http -s user celo-build https://celobuild.aigora.org/mcp`
-- **Open benchmarks (60 unseen tasks, 5 models, blind judges):** https://celobuild.aigora.org/benchmarks (`89.1%` vs `25.5%` full task pass, `8.7x` faster lookup, `72%` lower Claude cost, `0` ungrounded hex addresses)
+- **Open benchmarks (48 unseen tasks, 4 models, blind judges):** https://celobuild.aigora.org/benchmarks (`89.1%` vs `25.5%` full task pass, `8.7x` faster lookup, `72%` lower Claude cost, `0` ungrounded hex addresses)
 - **Live public usage & freshness stats:** https://celobuild.aigora.org/stats
 
 ---
@@ -37,7 +37,7 @@ When your protocol is listed here, every developer using **Claude Code, Codex, C
    node scripts/validate.mjs --live --files publishers/<your-id>.json
    ```
 
-Our GitHub Action automatically validates your schema, runs a live HTTPS reachability check on your official docs, and prints a check summary right on the PR. Once merged, our sync pipeline indexes your pages directly from your official domain with SHA-256 revision hashing and daily drift checks.
+Our GitHub Action automatically validates your schema, runs a live HTTPS reachability check on your official docs, and prints a check summary right on the PR. After merge, maintainers sync your manifest into Celo Build in the next corpus update (typically within 24-48 hours), indexing your pages directly from your official domain with SHA-256 revision hashing and daily drift checks.
 
 ---
 
