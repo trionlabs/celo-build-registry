@@ -1,0 +1,13 @@
+[
+  {
+    "id": "acme-sdk-v2-network-flag",
+    "subject": "Acme SDK v2 requires explicit chain=celo",
+    "status": "active_rule",
+    "replacement": "Pass chain: 'celo' (42220) or 'celo-sepolia' (11142220) explicitly when initializing AcmeClient",
+    "effective_date": "2026-12-21",
+    "summary": "Omitting the chain option in AcmeClient defaults to a non-Celo network and causes silent failures on Celo Mainnet. Always pass chain explicitly and verify deployment addresses against official docs.",
+    "evidence_url": "https://docs.acme.example/quickstart",
+    "match_terms": ["acme", "acmeclient", "chain", "celo"],
+    "attach_url_prefixes": ["https://docs.acme.example/"]
+  }
+]

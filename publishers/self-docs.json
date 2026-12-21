@@ -1,0 +1,23 @@
+{
+  "id": "self-docs",
+  "name": "Self Protocol",
+  "host": "docs.self.xyz",
+  "origin": "https://docs.self.xyz",
+  "index_url": "https://docs.self.xyz/llms.txt",
+  "full_url": "https://docs.self.xyz/llms-full.txt",
+  "format": "source_header",
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "publisher_llms_full_distribution",
+  "licence": "Publisher llms-full.txt public LLM distribution",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [
+    "/docs/self-enterprise/migration/from-self-pass-sdk",
+    "/docs/agent-id/overview"
+  ],
+  "historical_path_patterns": [
+    "/legacy/",
+    "/v1/",
+    "/deprecated/"
+  ],
+  "deployment_guarded_paths": []
+}

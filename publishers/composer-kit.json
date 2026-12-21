@@ -1,0 +1,30 @@
+{
+  "id": "composer-kit",
+  "name": "Composer Kit",
+  "host": "github.com",
+  "origin": "https://github.com",
+  "index_url": "https://api.github.com/repos/celo-org/composer-kit/git/trees/main?recursive=1",
+  "repo": "celo-org/composer-kit",
+  "branch": "main",
+  "format": "github_tree",
+  "include_files": [
+    "README.md",
+    "packages/composer-kit/README.md"
+  ],
+  "include_prefixes": [
+    "apps/docs/docs/pages/"
+  ],
+  "exclude_patterns": [
+    "eslint-config/"
+  ],
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "public_official_docs_repository",
+  "licence": "Celo official Composer Kit documentation",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [
+    "apps/docs/docs/pages/installation.mdx",
+    "apps/docs/docs/pages/composer-kit-provider.mdx"
+  ],
+  "historical_path_patterns": [],
+  "deployment_guarded_paths": []
+}

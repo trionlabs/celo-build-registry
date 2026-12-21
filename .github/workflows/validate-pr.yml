@@ -1,0 +1,48 @@
+name: Validate Registry PR
+
+on:
+  pull_request:
+    paths:
+      - 'publishers/**'
+      - 'traps/**'
+      - 'scripts/**'
+      - 'schema/**'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Schema & safety validation (all manifests)
+        run: npm run validate
+
+      - name: Live HTTPS reachability probe (changed publishers on PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          CHANGED=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA" HEAD -- 'publishers/*.json' || true)
+          if [ -n "$CHANGED" ]; then
+            echo "Probing changed publishers: $CHANGED"
+            # shellcheck disable=SC2086
+            node scripts/validate.mjs --live --files $CHANGED
+          else
+            echo "No publisher JSON files changed; skipping live URL probe."
+          fi
+
+      - name: Verify pack export build
+        run: node scripts/export-pack.mjs --out-dir "$RUNNER_TEMP/pack-export"

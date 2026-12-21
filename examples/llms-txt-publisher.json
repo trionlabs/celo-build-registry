@@ -1,0 +1,22 @@
+{
+  "id": "acme-docs",
+  "name": "Acme Protocol Docs",
+  "host": "docs.acme.example",
+  "origin": "https://docs.acme.example",
+  "index_url": "https://docs.acme.example/llms.txt",
+  "full_url": "https://docs.acme.example/llms-full.txt",
+  "format": "mintlify",
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "publisher_llms_full_distribution",
+  "licence": "Publisher llms-full.txt public LLM distribution",
+  "terms_read_on": "2026-12-21",
+  "required_paths": [
+    "/quickstart"
+  ],
+  "historical_path_patterns": [
+    "/legacy/",
+    "/deprecated/",
+    "/alfajores"
+  ],
+  "deployment_guarded_paths": []
+}

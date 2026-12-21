@@ -1,0 +1,169 @@
+[
+  {
+    "id": "celo-oracles-pyth-supra-removed",
+    "subject": "Celo price oracles (Pyth and Supra removed)",
+    "status": "removed",
+    "replacement": "RedStone, Chainlink, Chronicle, Band Protocol, Stork, or API3",
+    "effective_date": "2026-12-20",
+    "summary": "Pyth and Supra are no longer listed as supported oracle providers on Celo. Use RedStone, Chainlink, Chronicle, Band Protocol, Stork, or API3 and verify active feed contracts per network.",
+    "evidence_url": "https://docs.celo.org/build/tools/oracles",
+    "match_terms": [
+      "pyth",
+      "supra",
+      "oracle",
+      "oracles",
+      "price feed",
+      "redstone",
+      "chainlink",
+      "chronicle"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/build/tools/oracles",
+      "https://docs.celo.org/build/build-with-defi"
+    ]
+  },
+  {
+    "id": "celo-alfajores-sunset",
+    "subject": "Alfajores testnet deprecated",
+    "status": "deprecated",
+    "replacement": "Celo Sepolia (chain ID 11142220 / eip155:11142220)",
+    "effective_date": "2025-11-01",
+    "summary": "Alfajores (chain ID 44787) is deprecated. All new testnet deployments, faucets, RPCs, and MiniPay/Self testing must target Celo Sepolia (chain ID 11142220).",
+    "evidence_url": "https://docs.celo.org/learn/network/overview",
+    "match_terms": [
+      "alfajores",
+      "44787",
+      "sepolia",
+      "11142220",
+      "testnet",
+      "chain id",
+      "chainid"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/learn/network/overview",
+      "https://docs.celo.org/build/celo-sepolia"
+    ]
+  },
+  {
+    "id": "celo-cusd-usdm-identity",
+    "subject": "cUSD renamed to USDm (Mento)",
+    "status": "renamed",
+    "replacement": "USDm (verify contract address separately per network)",
+    "effective_date": "2025-10-01",
+    "summary": "Mento renamed cUSD to USDm. Never assume Celo Mainnet and Celo Sepolia share the same contract address; verify the Token Address column separately for each network against Celo's official fee table and Mento.",
+    "evidence_url": "https://docs.celo.org/build/tools/contracts/fee-currencies",
+    "match_terms": [
+      "cusd",
+      "usdm",
+      "mento",
+      "stabletoken",
+      "stablecoin"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/build/tools/contracts/fee-currencies",
+      "https://docs.celo.org/build/tools/contracts/stablecoin-contracts"
+    ]
+  },
+  {
+    "id": "celo-usdc-token-vs-feecurrency-adapter",
+    "subject": "USDC transfer contract vs feeCurrency adapter",
+    "status": "active_rule",
+    "replacement": "Use Circle USDC token address for ERC-20 transfers and the distinct Celo USDC fee adapter address for CIP-64 feeCurrency gas payment",
+    "effective_date": "2026-12-20",
+    "summary": "On Celo Mainnet and Celo Sepolia, the USDC ERC-20 transfer contract and the USDC feeCurrency gas adapter are DIFFERENT addresses. Never pass the transfer token address into feeCurrency or vice versa.",
+    "evidence_url": "https://docs.celo.org/build/tools/contracts/fee-currencies",
+    "match_terms": [
+      "usdc",
+      "feecurrency",
+      "fee adapter",
+      "fee abstraction",
+      "gas in usdc"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/build/tools/contracts/fee-currencies",
+      "https://docs.celo.org/build/build-on-celo/fee-abstraction"
+    ]
+  },
+  {
+    "id": "celo-eip7702-vs-cip64-mutex",
+    "subject": "EIP-7702 (type 4) vs CIP-64 (type 123) incompatibility",
+    "status": "active_rule",
+    "replacement": "Use type 4 for authorizationList OR type 123 for feeCurrency separately; reject combined requests in a single standard transaction",
+    "effective_date": "2026-06-01",
+    "summary": "EIP-7702 code authorization uses transaction type 4 (which does NOT support feeCurrency). Alternative gas payment uses CIP-64 type 123 (which does NOT support authorizationList). Do not combine both fields in one transaction.",
+    "evidence_url": "https://docs.celo.org/operate/specification/transaction-types",
+    "match_terms": [
+      "7702",
+      "eip-7702",
+      "cip-64",
+      "cip64",
+      "type 123",
+      "type 4",
+      "authorizationlist"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/operate/specification/transaction-types",
+      "https://docs.celo.org/learn/network/transactions"
+    ]
+  },
+  {
+    "id": "celo-pimlico-sepolia-sponsor",
+    "subject": "Pimlico ERC-20 paymaster unavailable on Celo Sepolia",
+    "status": "active_rule",
+    "replacement": "Use Pimlico gas sponsorship (paid from paymaster deposit) on Celo Sepolia instead of ERC-20 paymaster",
+    "effective_date": "2026-12-20",
+    "summary": "Pimlico's documented ERC-20 paymaster service is not available on Celo Sepolia testnet. Use gas sponsorship (from the paymaster deposit) on Celo Sepolia and verify UserOperation paymaster attachment to avoid AA21.",
+    "evidence_url": "https://docs.celo.org/build/tools/wallets/pimlico",
+    "match_terms": [
+      "pimlico",
+      "paymaster",
+      "aa21",
+      "useroperation",
+      "erc-4337",
+      "4337"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/build/tools/wallets/pimlico"
+    ]
+  },
+  {
+    "id": "celo-native-erc20-duality",
+    "subject": "Celo native and ERC-20 CELO token duality",
+    "status": "active_rule",
+    "replacement": "Preserve rows with empty transaction_hash via block/event relationships and deduplicate paired native+ERC-20 views of the same economic transfer",
+    "effective_date": "2026-12-20",
+    "summary": "CELO exists as both the native gas asset and an ERC-20 interface (GoldToken). Indexed transfer tables can emit corresponding rows with empty transaction_hash; do not blindly drop them or double-count the same economic transfer.",
+    "evidence_url": "https://docs.celo.org/learn/protocol/celo-token",
+    "match_terms": [
+      "duality",
+      "goldtoken",
+      "native celo",
+      "transaction_hash",
+      "dual token",
+      "erc-20 celo"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/learn/protocol/celo-token",
+      "https://docs.celo.org/build/build-on-celo/token-duality"
+    ]
+  },
+  {
+    "id": "celo-builders-attribution-code",
+    "subject": "Celo Builders repository attribution code derivation",
+    "status": "active_rule",
+    "replacement": "Trim whitespace, lowercase owner/repo, compute SHA-256, prefix first 12 hex characters with celo_",
+    "effective_date": "2026-09-01",
+    "summary": "For Celo Builders repository attribution tags, normalize the owner/repo string by trimming leading/trailing whitespace and lowercasing, compute SHA-256 of the normalized UTF-8 string, and prefix the first 12 hex characters with 'celo_'. Do not conflate with the domain-based helper.",
+    "evidence_url": "https://github.com/celo-org/attribution-tags/issues/20",
+    "match_terms": [
+      "attribution",
+      "celo_",
+      "owner/repo",
+      "attribution-tags",
+      "divvi"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/build/build-on-celo/attribution"
+    ]
+  }
+]

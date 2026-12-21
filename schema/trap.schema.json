@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Celo Build Trap & Lifecycle Rules",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "subject",
+      "status",
+      "replacement",
+      "effective_date",
+      "summary",
+      "evidence_url",
+      "match_terms",
+      "attach_url_prefixes"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 140
+      },
+      "status": {
+        "type": "string",
+        "enum": ["active_rule", "deprecated", "removed", "renamed"]
+      },
+      "replacement": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 260
+      },
+      "effective_date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 16,
+        "maxLength": 450
+      },
+      "evidence_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      },
+      "match_terms": {
+        "type": "array",
+        "minItems": 2,
+        "items": { "type": "string", "minLength": 2 }
+      },
+      "attach_url_prefixes": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "pattern": "^https://" }
+      }
+    }
+  }
+}

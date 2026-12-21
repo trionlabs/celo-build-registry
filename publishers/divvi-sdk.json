@@ -1,0 +1,22 @@
+{
+  "id": "divvi-sdk",
+  "name": "Divvi SDK",
+  "host": "github.com",
+  "origin": "https://github.com",
+  "index_url": "https://api.github.com/repos/divvi-xyz/divvi-referral-sdk/git/trees/main?recursive=1",
+  "repo": "divvi-xyz/divvi-referral-sdk",
+  "branch": "main",
+  "format": "github_tree",
+  "include_files": [
+    "README.md"
+  ],
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "spdx_open_license",
+  "licence": "Apache-2.0",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [
+    "README.md"
+  ],
+  "historical_path_patterns": [],
+  "deployment_guarded_paths": []
+}

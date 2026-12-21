@@ -1,0 +1,16 @@
+{
+  "name": "celo-build-registry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Open registry of official Celo ecosystem documentation publishers and builder trap rules powering Celo Build MCP (by Aigora / TrionLabs).",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "validate:live": "node scripts/validate.mjs --live",
+    "export:pack": "node scripts/export-pack.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

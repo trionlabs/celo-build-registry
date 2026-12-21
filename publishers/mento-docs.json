@@ -1,0 +1,41 @@
+{
+  "id": "mento-docs",
+  "name": "Mento Docs",
+  "host": "docs.mento.org",
+  "origin": "https://docs.mento.org",
+  "canonical_origin_is_web": true,
+  "index_url": "https://api.github.com/repos/mento-protocol/docs/git/trees/main?recursive=1",
+  "repo": "mento-protocol/docs",
+  "branch": "main",
+  "format": "github_tree",
+  "include_prefixes": [
+    "build/",
+    "dive-deeper/",
+    "get-started/",
+    "other/"
+  ],
+  "exclude_patterns": [
+    "AGENTS.md",
+    "CONTENT-REVIEW",
+    "DOCS-REVIEW",
+    "TOC-CURRENT",
+    "APP-MENTO-NAVIGATION",
+    "SUMMARY.md"
+  ],
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "public_official_docs_repository",
+  "licence": "Mento Protocol public documentation repository",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [
+    "/build/mento-sdk/installation",
+    "/build/smart-contracts/fpmm"
+  ],
+  "historical_path_patterns": [
+    "/legacy/",
+    "/deprecated/",
+    "/alfajores"
+  ],
+  "deployment_guarded_paths": [
+    "/build/deployments/addresses"
+  ]
+}

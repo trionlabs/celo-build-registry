@@ -1,0 +1,24 @@
+{
+  "id": "celo-releases",
+  "name": "Ecosystem Releases",
+  "freshness_tier": "fast",
+  "host": "github.com",
+  "origin": "https://github.com",
+  "index_url": "https://api.github.com/repos/celo-org/op-geth/releases",
+  "repos": [
+    "celo-org/op-geth",
+    "mento-protocol/mento-sdk",
+    "celo-org/social-connect",
+    "divvi-xyz/divvi-referral-sdk",
+    "GoodDollar/GoodSDKs"
+  ],
+  "max_per_repo": 8,
+  "format": "github_releases",
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "spdx_open_license",
+  "licence": "Public GitHub release notes",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [],
+  "historical_path_patterns": [],
+  "deployment_guarded_paths": []
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "self-pass-configstore-and-scope",
+    "subject": "Self Pass DefaultConfigStore and castFromScope 25-char limit",
+    "status": "active_rule",
+    "replacement": "Use Self Enterprise (@selfxyz/enterprise-sdk) for new integrations; for multi-action Self Pass backends use a multi-config store (not DefaultConfigStore) and validate scope <= 25 ASCII chars",
+    "effective_date": "2026-12-20",
+    "summary": "DefaultConfigStore returns one static config regardless of ID; multi-action flows require a multi-config store mapping server userDefinedData via getActionId/getConfig and failing closed on unknown actions. castFromScope enforces a strict 25 ASCII character limit (reject >25 without truncating).",
+    "evidence_url": "https://docs.self.xyz/docs/self-pass/backend/configstore",
+    "match_terms": [
+      "defaultconfigstore",
+      "configstore",
+      "getactionid",
+      "castfromscope",
+      "self pass",
+      "self enterprise",
+      "userdefineddata"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.self.xyz/docs/self-pass",
+      "https://docs.self.xyz/docs/self-enterprise"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "minipay-docs",
+  "name": "MiniPay",
+  "host": "docs.minipay.xyz",
+  "origin": "https://docs.minipay.xyz",
+  "index_url": "https://docs.minipay.xyz/llms.txt",
+  "full_url": "https://docs.minipay.xyz/llms-full.txt",
+  "format": "frontmatter",
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "publisher_llms_full_distribution",
+  "licence": "Publisher llms-full.txt public LLM distribution",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [
+    "/faq",
+    "/technical-references/retrieve-balance"
+  ],
+  "historical_path_patterns": [
+    "/legacy/",
+    "/deprecated/",
+    "/alfajores"
+  ],
+  "deployment_guarded_paths": []
+}

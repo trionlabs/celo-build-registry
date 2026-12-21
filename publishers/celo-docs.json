@@ -1,0 +1,29 @@
+{
+  "id": "celo-docs",
+  "name": "Celo Docs",
+  "host": "docs.celo.org",
+  "origin": "https://docs.celo.org",
+  "index_url": "https://docs.celo.org/llms.txt",
+  "full_url": "https://docs.celo.org/llms-full.txt",
+  "format": "mintlify",
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "publisher_llms_full_distribution",
+  "licence": "Publisher llms-full.txt public LLM distribution",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [
+    "/learn/network/overview",
+    "/learn/protocol/index"
+  ],
+  "historical_path_patterns": [
+    "/operate/notices/archive/",
+    "/legacy/",
+    "/alfajores",
+    "/baklava",
+    "/celo-l1"
+  ],
+  "deployment_guarded_paths": [
+    "/build/tools/contracts/fee-currencies",
+    "/build/tools/contracts/stablecoin-contracts",
+    "/build/tools/contracts/core-contracts"
+  ]
+}

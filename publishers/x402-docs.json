@@ -1,0 +1,22 @@
+{
+  "id": "x402-docs",
+  "name": "x402",
+  "host": "docs.x402.org",
+  "origin": "https://docs.x402.org",
+  "index_url": "https://docs.x402.org/llms.txt",
+  "full_url": "https://docs.x402.org/llms-full.txt",
+  "format": "mintlify",
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "spdx_open_license",
+  "licence": "Apache-2.0",
+  "terms_read_on": "2026-12-20",
+  "required_paths": [
+    "/advanced-concepts/lifecycle-hooks"
+  ],
+  "historical_path_patterns": [
+    "/legacy/",
+    "/v1/",
+    "/deprecated/"
+  ],
+  "deployment_guarded_paths": []
+}
