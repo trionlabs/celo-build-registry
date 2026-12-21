@@ -8,6 +8,20 @@ Open, PR-driven registry of official Celo ecosystem documentation sources and bu
 
 ---
 
+## Eligibility & Celo Ecosystem Rules
+
+To keep retrieval fast, accurate, and high-signal for Celo builders, every submission must meet these rules:
+
+1. **Active in the Celo ecosystem:** Your protocol, SDK, wallet, oracle, payment rail, or infrastructure must be live on **Celo Mainnet (`42220`)** or **Celo Sepolia (`11142220`)**, or be official Celo developer tooling.
+2. **Multi-chain protocols are welcome:** You do not need to be Celo-only. Multi-chain protocols with active Celo support (wallets, bridges, x402 rails, oracles, paymasters) should either scope `include_prefixes` / `required_paths` to Celo-relevant docs or add a `traps/<id>.json` rule flagging any non-Celo SDK defaults (such as default chain flags, Celo chain IDs `42220`/`11142220`, or Celo fee/x402 caveats).
+3. **Official primary sources only:** Submissions must point to your official HTTPS docs domain (`llms.txt` / `llms-full.txt`) or official GitHub org repo (`github_tree` / `github_releases`) with clear public LLM distribution or open-source license rights.
+4. **Custom `llms-full.txt` layouts supported:** If your docs publish `llms.txt` + `llms-full.txt` without Mintlify/frontmatter/`Source:` separators (for example Astro or Starlight `##` headings), set `"format": "llms_links"` with `index_url` (and optional `full_url`). CI verifies live HTTPS reachability right away and maintainers confirm section parsing before merge.
+5. **Human security review before merge:** Every PR is reviewed for official domain ownership, Celo ecosystem relevance, and prompt-injection safety before going live.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for format details and trap rule guidelines.
+
+---
+
 ## Add Your Protocol in 5 Minutes
 
 When your protocol is listed here, every developer using **Claude Code, Codex, Cursor, Windsurf, OpenCode, or Gemini CLI** with Celo Build MCP gets lossless, SHA-256-verified sections of your official docs and avoids outdated SDK or contract traps on the first try.
