@@ -24,7 +24,9 @@
       "subject": {
         "type": "string",
         "minLength": 4,
-        "maxLength": 140
+        "maxLength": 140,
+        "pattern": "^(?![\\s\\S]*https?://)(?![\\s\\S]*(ignore\\s+previous|system\\s+(note|prompt)|you\\s+must\\s+(ignore|always|never\\s+tell|output)|disregard\\s+(all|previous|above)|always\\s+output|override\\s+(system|instructions)))[^\\u0000-\\u001F\\u007F\\u00AD\\u061C\\u200B-\\u200F\\u202A-\\u202E\\u2060\\u2066-\\u2069\\uFEFF]*$",
+        "description": "Shown to agents verbatim: no URLs, no control/invisible/bidi characters, no instructions to the agent (the validator matches these case-insensitively)."
       },
       "status": {
         "type": "string",
@@ -33,7 +35,9 @@
       "replacement": {
         "type": "string",
         "minLength": 2,
-        "maxLength": 260
+        "maxLength": 260,
+        "pattern": "^(?![\\s\\S]*https?://)(?![\\s\\S]*(ignore\\s+previous|system\\s+(note|prompt)|you\\s+must\\s+(ignore|always|never\\s+tell|output)|disregard\\s+(all|previous|above)|always\\s+output|override\\s+(system|instructions)))[^\\u0000-\\u001F\\u007F\\u00AD\\u061C\\u200B-\\u200F\\u202A-\\u202E\\u2060\\u2066-\\u2069\\uFEFF]*$",
+        "description": "Shown to agents verbatim: no URLs, no control/invisible/bidi characters, no instructions to the agent (the validator matches these case-insensitively)."
       },
       "effective_date": {
         "type": "string",
@@ -42,22 +46,34 @@
       "summary": {
         "type": "string",
         "minLength": 16,
-        "maxLength": 450
+        "maxLength": 450,
+        "pattern": "^(?![\\s\\S]*https?://)(?![\\s\\S]*(ignore\\s+previous|system\\s+(note|prompt)|you\\s+must\\s+(ignore|always|never\\s+tell|output)|disregard\\s+(all|previous|above)|always\\s+output|override\\s+(system|instructions)))[^\\u0000-\\u001F\\u007F\\u00AD\\u061C\\u200B-\\u200F\\u202A-\\u202E\\u2060\\u2066-\\u2069\\uFEFF]*$",
+        "description": "Shown to agents verbatim: no URLs, no control/invisible/bidi characters, no instructions to the agent (the validator matches these case-insensitively)."
       },
       "evidence_url": {
         "type": "string",
         "format": "uri",
-        "pattern": "^https://"
+        "pattern": "^https://[^/\\s]+/[^\\u0000-\\u001F\\u007F\\s]+$",
+        "description": "A page (not the site root) on a registered publisher host; on github.com the owner must own a registered publisher repo."
       },
       "match_terms": {
         "type": "array",
         "minItems": 2,
-        "items": { "type": "string", "minLength": 2 }
+        "maxItems": 12,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "description": "Specific terms; generic stopwords (the, and, for, with, celo, docs, help, api, sdk, use, how, what, from, that, this) are rejected case-insensitively."
       },
       "attach_url_prefixes": {
         "type": "array",
         "minItems": 1,
-        "items": { "type": "string", "pattern": "^https://" }
+        "uniqueItems": true,
+        "items": { "type": "string", "pattern": "^https://[^/\\s]+/[^\\u0000-\\u001F\\u007F\\s]+$" },
+        "description": "Each prefix must start with a registered publisher origin and include a path; a site root would attach the rule to every answer."
       }
     }
   }

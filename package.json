@@ -8,7 +8,8 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "validate:live": "node scripts/validate.mjs --live",
-    "export:pack": "node scripts/export-pack.mjs"
+    "export:pack": "node scripts/export-pack.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "engines": {
     "node": ">=22.0.0"

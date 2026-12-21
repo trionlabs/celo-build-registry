@@ -7,7 +7,7 @@
     "effective_date": "2026-12-21",
     "summary": "Omitting the chain option in AcmeClient defaults to a non-Celo network and causes silent failures on Celo Mainnet. Always pass chain explicitly and verify deployment addresses against official docs.",
     "evidence_url": "https://docs.acme.example/quickstart",
-    "match_terms": ["acme", "acmeclient", "chain", "celo"],
-    "attach_url_prefixes": ["https://docs.acme.example/"]
+    "match_terms": ["acme", "acmeclient", "acme sdk"],
+    "attach_url_prefixes": ["https://docs.acme.example/quickstart"]
   }
 ]

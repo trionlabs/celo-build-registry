@@ -1,19 +1,25 @@
 #!/usr/bin/env node
 // Compiles publishers/*.json and traps/*.json into celo-build's publishers.json and lifecycle.json pack files.
 // Usage: node scripts/export-pack.mjs --out-dir ./dist
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateRoot } from './validate.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const outIdx = process.argv.indexOf('--out-dir');
 const outDir = resolve(outIdx >= 0 && process.argv[outIdx + 1] ? process.argv[outIdx + 1] : join(ROOT, 'dist'));
 
-const pubFiles = readdirSync(join(ROOT, 'publishers')).filter(f => f.endsWith('.json')).sort();
-const publishers = pubFiles.map(f => JSON.parse(readFileSync(join(ROOT, 'publishers', f), 'utf8')));
+const { errors, publishers: entries, rules } = validateRoot(ROOT);
+if (errors.length) {
+  console.error(`Export refused: registry validation failed (${errors.length} error(s)):`);
+  for (const e of errors) console.error(' -', e);
+  process.exit(1);
+}
 
-const trapFiles = readdirSync(join(ROOT, 'traps')).filter(f => f.endsWith('.json')).sort();
-const lifecycle = trapFiles.flatMap(f => JSON.parse(readFileSync(join(ROOT, 'traps', f), 'utf8')));
+// Export exactly what was validated; no second read.
+const publishers = entries.map(({ data }) => data);
+const lifecycle = rules;
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'publishers.json'), JSON.stringify(publishers, null, 2) + '\n');

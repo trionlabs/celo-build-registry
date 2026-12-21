@@ -34,7 +34,7 @@
     "origin": {
       "type": "string",
       "format": "uri",
-      "pattern": "^https://"
+      "pattern": "^https://[^\\s\\u0000-\\u001F\\u007F]+$"
     },
     "canonical_origin_is_web": {
       "type": "boolean"
@@ -42,12 +42,14 @@
     "index_url": {
       "type": "string",
       "format": "uri",
-      "pattern": "^https://"
+      "pattern": "^https://[^\\s\\u0000-\\u001F\\u007F]+$",
+      "description": "Doc formats: host must equal `host` or be its subdomain. github_tree: exactly https://api.github.com/repos/<repo>/git/trees/<branch> (optionally ?recursive=1). github_releases: exactly https://api.github.com/repos/<one of repos>/releases."
     },
     "full_url": {
       "type": "string",
       "format": "uri",
-      "pattern": "^https://"
+      "pattern": "^https://[^\\s\\u0000-\\u001F\\u007F]+$",
+      "description": "Host must equal `host` or be its subdomain. Not allowed for github_tree or github_releases."
     },
     "format": {
       "type": "string",
@@ -55,7 +57,6 @@
         "mintlify",
         "frontmatter",
         "source_header",
-        "llms_links",
         "github_tree",
         "github_releases"
       ]
@@ -66,19 +67,22 @@
     },
     "repo": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+      "pattern": "^(?!\\.+/)[A-Za-z0-9_.-]+/(?!\\.+$)[A-Za-z0-9_.-]+$"
     },
     "repos": {
       "type": "array",
+      "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        "pattern": "^(?!\\.+/)[A-Za-z0-9_.-]+/(?!\\.+$)[A-Za-z0-9_.-]+$"
       }
     },
     "branch": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 64
+      "maxLength": 64,
+      "pattern": "^(?!.*\\.\\.)(?!\\.+$)[A-Za-z0-9._-]+$",
+      "description": "Git branch name: letters, digits, '.', '_' and '-' only; '..' and dot-only names are rejected. Only for github_tree."
     },
     "max_per_repo": {
       "type": "integer",
@@ -87,15 +91,15 @@
     },
     "include_files": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string", "minLength": 1 }
     },
     "include_prefixes": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string", "minLength": 1 }
     },
     "exclude_patterns": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string", "minLength": 1 }
     },
     "publication_mode": {
       "type": "string",
@@ -121,15 +125,19 @@
     },
     "required_paths": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string", "minLength": 1 }
     },
     "historical_path_patterns": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string", "minLength": 1 }
     },
     "deployment_guarded_paths": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string",
+        "pattern": "^/(?!/)(?!index$)(?!(?:.*/)?\\.\\.?(?:/|$))[^?#\\s\\u0000-\\u001F\\u007F]+(?<!/)(?<!/index)(?<!\\.(?:md|mdx|htm|html|MD|MDX|HTM|HTML))$"
+      },
+      "description": "Canonical origin-relative page paths like /build/x: no root /, trailing /, /index, absolute URL, //, . or .. segments, query, fragment, whitespace, or .md/.mdx/.htm/.html extension."
     }
   }
 }

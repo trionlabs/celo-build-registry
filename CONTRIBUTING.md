@@ -20,9 +20,10 @@ Before opening a Pull Request, confirm:
 | `mintlify` | Mintlify docs serving `llms.txt` + `llms-full.txt` | `index_url` + `full_url` |
 | `frontmatter` | `llms-full.txt` with `--- url: ... ---` page dividers | `index_url` + `full_url` |
 | `source_header` | `llms-full.txt` with `Source: https://...` headers | `index_url` + `full_url` |
-| `llms_links` | Custom `llms.txt` / `llms-full.txt` layouts (e.g. Astro/Starlight `##` sections) | `index_url` (+ optional `full_url`) |
 | `github_tree` | Public GitHub repo (`README.md`, `docs/`, `CHANGELOG.md`) | `index_url` (GitHub tree API) + `repo` + `branch` |
 | `github_releases` | Official versioned GitHub Releases | `index_url` + `repos[]` |
+
+Custom `llms.txt` / `llms-full.txt` layouts (e.g. Astro/Starlight `##` sections) are not a format yet: use `github_tree` on the docs repo, or open an issue.
 
 Copy a starter manifest from `examples/` into `publishers/<your-id>.json` (filename must match `"id"`).
 
@@ -30,7 +31,7 @@ Copy a starter manifest from `examples/` into `publishers/<your-id>.json` (filen
 
 Breaking changes, renamed packages, and silent misconfigurations are where AI coding agents fail most. Adding 1 to 3 concise rules in `traps/<your-id>.json` (copy `examples/trap-rule.json`) attaches verified warnings whenever an agent searches related terms.
 
-Every trap rule must cite an official HTTPS `evidence_url` and contain zero raw `0x` literals.
+Every trap rule must cite an official HTTPS `evidence_url` and contain zero raw `0x` literals. Its `evidence_url` and `attach_url_prefixes` must point to a registered publisher (a page path, not the site root), `match_terms` holds 2 to 12 specific terms of 3+ characters (generic words like "celo" or "docs" are rejected), and `subject`, `summary` and `replacement` state facts without URLs or hidden characters.
 
 ## 4. Validate Locally
 
