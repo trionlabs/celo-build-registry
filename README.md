@@ -90,14 +90,14 @@ Once your PR is merged, you can add a one-line AI coding-agent setup block to yo
 # Recommended: Aigora MCP (includes Celo Build docs + Aigora Celo agent tools, free, zero login)
 claude mcp add -t http -s user aigora https://mcp.aigora.org/mcp
 codex mcp add aigora --url https://mcp.aigora.org/mcp
-# Or guided multi-client setup: npx -y @aigora/mcp onboard
+# Or guided multi-client setup: npx -y @aigora/mcp@0.7.2 onboard
 
 # Direct Celo Build MCP (standalone docs endpoint measured in benchmarks)
 claude mcp add -t http -s user celo-build https://celobuild.aigora.org/mcp
 codex mcp add celo-build --url https://celobuild.aigora.org/mcp
 ```
 
-Building an agent service or x402 API on Celo? Explore **[Aigora MCP](https://aigora.org/mcp)** or run `npx @aigora/mcp validate <url>` to verify and list your service in the **[Aigora](https://aigora.org)** Celo agent catalog.
+Building an agent service or x402 API on Celo? Explore **[Aigora MCP](https://aigora.org/mcp)** or run `npx -y @aigora/mcp@0.7.2 validate <url>` to verify and list your service in the **[Aigora](https://aigora.org)** Celo agent catalog.
 
 ## License
 
