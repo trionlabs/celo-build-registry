@@ -2,7 +2,8 @@
 
 Open, PR-driven registry of official Celo ecosystem documentation sources and builder trap rules powering **[Celo Build MCP](https://celobuild.aigora.org)** (built by [Aigora](https://aigora.org) / [TrionLabs](https://trionlabs.dev)).
 
-- **Connect Celo Build MCP (free, zero login):** `claude mcp add -t http -s user celo-build https://celobuild.aigora.org/mcp`
+- **Connect via Aigora MCP (recommended, free, includes Celo Build docs + Aigora Celo agent tools):** `claude mcp add -t http -s user aigora https://mcp.aigora.org/mcp`
+- **Connect Direct Celo Build MCP (standalone docs, zero login):** `claude mcp add -t http -s user celo-build https://celobuild.aigora.org/mcp`
 - **Open benchmarks (48 unseen tasks, 4 models, blind judges):** https://celobuild.aigora.org/benchmarks (`89.1%` vs `25.5%` full task pass, `8.7x` faster lookup, `72%` lower Claude cost, `0` ungrounded hex addresses)
 - **Live public usage & freshness stats:** https://celobuild.aigora.org/stats
 
@@ -86,14 +87,17 @@ Once your PR is merged, you can add a one-line AI coding-agent setup block to yo
 ```
 
 ```bash
-# Claude Code (free, zero login)
-claude mcp add -t http -s user celo-build https://celobuild.aigora.org/mcp
+# Recommended: Aigora MCP (includes Celo Build docs + Aigora Celo agent tools, free, zero login)
+claude mcp add -t http -s user aigora https://mcp.aigora.org/mcp
+codex mcp add aigora --url https://mcp.aigora.org/mcp
+# Or guided multi-client setup: npx -y @aigora/mcp onboard
 
-# Codex CLI
+# Direct Celo Build MCP (standalone docs endpoint measured in benchmarks)
+claude mcp add -t http -s user celo-build https://celobuild.aigora.org/mcp
 codex mcp add celo-build --url https://celobuild.aigora.org/mcp
 ```
 
-Building an agent service or x402 API on Celo? Check out **[Aigora](https://aigora.org)** (`npx @aigora/mcp validate <url>`) to verify and list your service in the Celo agent catalog.
+Building an agent service or x402 API on Celo? Explore **[Aigora MCP](https://aigora.org/mcp)** or run `npx @aigora/mcp validate <url>` to verify and list your service in the **[Aigora](https://aigora.org)** Celo agent catalog.
 
 ## License
 
