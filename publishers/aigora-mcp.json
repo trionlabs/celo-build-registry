@@ -1,0 +1,28 @@
+{
+  "id": "aigora-mcp",
+  "name": "Aigora",
+  "host": "github.com",
+  "origin": "https://github.com",
+  "index_url": "https://api.github.com/repos/trionlabs/agent-search-mcp-aigora/git/trees/main?recursive=1",
+  "repo": "trionlabs/agent-search-mcp-aigora",
+  "branch": "main",
+  "format": "github_tree",
+  "include_prefixes": [
+    "plugins/aigora/skills/aigora-mcp/",
+    "plugins/aigora/skills/aigora-pay/",
+    "plugins/aigora/skills/aigora-register/"
+  ],
+  "exclude_patterns": [
+    "aigora-feedback/"
+  ],
+  "publication_mode": "verbatim_sections",
+  "rights_basis": "spdx_open_license",
+  "licence": "Apache-2.0",
+  "terms_read_on": "2026-12-24",
+  "required_paths": [
+    "plugins/aigora/skills/aigora-mcp/SKILL.md",
+    "plugins/aigora/skills/aigora-register/SKILL.md"
+  ],
+  "historical_path_patterns": [],
+  "deployment_guarded_paths": []
+}
