@@ -1,0 +1,44 @@
+[
+  {
+    "id": "x402-v2-bazaar-output-declaration",
+    "subject": "x402 v2 moved response output declarations to extensions.bazaar.info.output.example",
+    "status": "active_rule",
+    "replacement": "Read extensions.bazaar.info.output.example from decoded PAYMENT-REQUIRED payloads first; keep accepts[].outputSchema only as a v1 fallback",
+    "effective_date": "2026-12-24",
+    "summary": "In x402 v2 endpoints indexed by the Celo facilitator discovery catalog, machine-readable output declarations live under top-level extensions.bazaar.info.output.example rather than legacy accepts[].outputSchema. Clients or validators checking only accepts[].outputSchema misreport v2 sellers as missing output metadata.",
+    "evidence_url": "https://docs.celo.org/build/agents/x402-get-discovered",
+    "match_terms": [
+      "outputSchema",
+      "bazaar",
+      "PAYMENT-REQUIRED",
+      "x402",
+      "x402Version",
+      "discovery"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/build/agents/x402",
+      "https://docs.celo.org/build/agents/x402-get-discovered",
+      "https://docs.x402.org/extensions/overview"
+    ]
+  },
+  {
+    "id": "erc8004-tokenuri-github-blob-html",
+    "subject": "ERC-8004 tokenURI pointing to GitHub /blob/ pages returns HTTP 200 HTML",
+    "status": "active_rule",
+    "replacement": "Host agent registration JSON on a direct HTTPS JSON endpoint (such as /.well-known/agent.json or raw.githubusercontent.com) and validate parsed JSON rather than HTTP 200 status alone",
+    "effective_date": "2026-12-24",
+    "summary": "Several Celo Mainnet ERC-8004 agent registrations point tokenURI to GitHub web viewer /blob/ pages instead of raw JSON endpoints. GitHub responds with HTTP 200 OK and text/html, causing clients that only check response.ok to fail silently during agent metadata discovery.",
+    "evidence_url": "https://docs.celo.org/build/agents/8004",
+    "match_terms": [
+      "erc-8004",
+      "erc8004",
+      "tokenURI",
+      "agent.json",
+      "registration",
+      "github blob"
+    ],
+    "attach_url_prefixes": [
+      "https://docs.celo.org/build/agents/8004"
+    ]
+  }
+]
